@@ -1,0 +1,3 @@
+import {store,moduleLabels,createId} from "../../../lib/store";
+export async function GET(req,{params}){const k=params.module;if(!moduleLabels[k])return Response.json({error:"Unknown module"},{status:404});return Response.json({data:store[k]});}
+export async function POST(req,{params}){const k=params.module;if(!moduleLabels[k])return Response.json({error:"Unknown module"},{status:404});try{const body=await req.json();if(!body||typeof body!=="object"||Array.isArray(body))return Response.json({error:"JSON object required"},{status:400});const item={...body,id:body.id||createId(k.slice(0,3).toUpperCase())};store[k].unshift(item);return Response.json({data:item},{status:201});}catch{return Response.json({error:"Invalid JSON"},{status:400});}}
